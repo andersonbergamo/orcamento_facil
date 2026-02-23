@@ -1,0 +1,7 @@
+{
+  "name": "OrçaFácil - Gestão de Orçamentos",
+  "description": "Uma aplicação completa para gestão de clientes e orçamentos, permitindo cadastro, criação de serviços e personalização de identidade visual.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
