@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext';
 import { BudgetStatus } from '../types';
 import Layout from '../components/Layout';
 import { Header } from '../components/Header';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, formatDate } from '../utils/formatters';
 
 const BudgetList: React.FC = () => {
     const { budgets, navigate, viewBudget } = useApp();
@@ -89,7 +89,7 @@ const BudgetList: React.FC = () => {
                                         <div className="flex justify-between items-center mt-1">
                                             <div className="flex items-center gap-3">
                                                 <span className="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded">#{budget.number}</span>
-                                                <p className="text-slate-500 text-xs font-medium">{new Date(budget.date).toLocaleDateString('pt-BR')}</p>
+                                                <p className="text-slate-500 text-xs font-medium">{formatDate(budget.date)}</p>
                                             </div>
                                             <span className={`inline-flex items-center rounded-full px-3 py-1 text-[10px] md:text-xs font-bold ring-1 ring-inset ${getStatusStyle(budget.status)} uppercase tracking-wider`}>
                                                 {budget.status}

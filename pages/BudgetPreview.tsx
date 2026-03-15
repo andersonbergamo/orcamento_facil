@@ -3,7 +3,7 @@ import { useApp } from '../context/AppContext';
 import { BudgetType } from '../types';
 import Layout from '../components/Layout';
 import { Header } from '../components/Header';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, formatDate } from '../utils/formatters';
 // @ts-ignore - html2pdf doesn't have official types
 import html2pdf from 'html2pdf.js';
 
@@ -237,7 +237,7 @@ const BudgetPreview: React.FC = () => {
                                                                 ORÇAMENTO <span className="text-slate-400">#</span>{budget.number.split('-').pop()}
                                                             </h3>
                                                             <div className="text-[12px] text-slate-500 font-semibold text-right leading-tight budget-meta">
-                                                                <p>Data: {new Date(budget.date).toLocaleDateString('pt-BR')}</p>
+                                                                <p>Data: {formatDate(budget.date)}</p>
                                                                 <p>Validade: {settings.validityDays || 15} dias</p>
                                                             </div>
                                                         </div>

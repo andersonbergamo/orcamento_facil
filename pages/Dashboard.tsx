@@ -3,7 +3,7 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import { BudgetStatus } from '../types';
 import Layout from '../components/Layout';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, formatDate } from '../utils/formatters';
 
 const Dashboard: React.FC = () => {
   const { budgets, navigate, viewBudget, settings, user } = useApp();
@@ -12,7 +12,8 @@ const Dashboard: React.FC = () => {
   const [endDate, setEndDate] = React.useState('');
 
   const filteredBudgets = budgets.filter(b => {
-    const bDate = new Date(b.date);
+    const [year, month, day] = b.date.split('-').map(Number);
+    const bDate = new Date(year, month - 1, day);
     const now = new Date();
     now.setHours(0, 0, 0, 0);
 
@@ -258,7 +259,7 @@ const Dashboard: React.FC = () => {
                   <div className="flex justify-between items-center mt-2">
                     <p className="text-slate-400 text-[10px] font-black uppercase tracking-widest flex items-center gap-2">
                       <span className="bg-slate-50 border border-slate-100 px-2 py-0.5 rounded text-slate-500">#{budget.number}</span>
-                      {new Date(budget.date).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })}
+                      {formatDate(budget.date)}
                     </p>
                     <span className={`inline-flex items-center rounded-lg px-2.5 py-1 text-[10px] font-black uppercase tracking-widest border ${getStatusStyle(budget.status)}`}>
                       {budget.status}

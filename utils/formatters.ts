@@ -13,9 +13,13 @@ export const formatNumber = (val: number): string => {
     }).format(val);
 };
 
-export const parsePTBRFloat = (val: string): number => {
-    if (!val) return 0;
-    // Remove thousands separator (dot) and replace decimal separator (comma) with dot
-    const normalized = val.replace(/\./g, '').replace(',', '.');
-    return parseFloat(normalized) || 0;
+export const formatDate = (dateStr: string): string => {
+    if (!dateStr) return '';
+    // Se a data vier no formato YYYY-MM-DD (comum em inputs de data e colunas DATE do SQL)
+    if (dateStr.includes('-') && !dateStr.includes('T')) {
+        const [year, month, day] = dateStr.split('-');
+        return `${day}/${month}/${year}`;
+    }
+    // Caso contrário, tenta o parse normal (mas pode sofrer com fuso horário)
+    return new Date(dateStr).toLocaleDateString('pt-BR');
 };

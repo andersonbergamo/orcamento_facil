@@ -5,7 +5,7 @@ import { Budget, BudgetStatus, ServiceItem, BudgetType, BudgetGroup } from '../t
 import Layout from '../components/Layout';
 import { Header } from '../components/Header';
 import AutoResizeTextarea from '../components/AutoResizeTextarea';
-import { formatCurrency, formatNumber } from '../utils/formatters';
+import { formatCurrency, formatNumber, formatDate } from '../utils/formatters';
 
 const BudgetDetails: React.FC = () => {
     const { budgets, selectedBudgetId, navigate, settings, viewClient, updateBudget, deleteBudget } = useApp();
@@ -265,10 +265,22 @@ const BudgetDetails: React.FC = () => {
 
                             <div className="flex flex-col md:items-end gap-1">
                                 <span className="text-xs font-black text-slate-400 uppercase tracking-widest">Data de Emissão</span>
-                                <div className="flex items-center gap-2 text-slate-600 text-lg font-bold">
-                                    <span className="material-symbols-outlined text-primary font-variation-settings-filled">calendar_today</span>
-                                    {new Date(formData.date).toLocaleDateString('pt-BR')}
-                                </div>
+                                {isEditing ? (
+                                    <div className="relative">
+                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-xl">calendar_today</span>
+                                        <input
+                                            className="bg-slate-50 rounded-xl pl-10 pr-4 py-2 text-sm font-bold border-2 border-transparent focus:border-primary/20 focus:bg-white transition-all outline-none"
+                                            type="date"
+                                            value={formData.date}
+                                            onChange={(e) => setFormData(prev => prev ? { ...prev, date: e.target.value } : null)}
+                                        />
+                                    </div>
+                                ) : (
+                                    <div className="flex items-center gap-2 text-slate-600 text-lg font-bold">
+                                        <span className="material-symbols-outlined text-primary font-variation-settings-filled">calendar_today</span>
+                                        {formatDate(formData.date)}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     </div>
